@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フォークリフト学科試験 対策問題集</title>
+    <meta name="description" content="フォークリフト運転技能講習の学科試験対策用オンライン問題集。科目別練習・模擬試験・一問一答の3つのモードで効率的に学習できます。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo" id="logo-link">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="14" width="4" height="7" rx="1"/>
+                    <rect x="9" y="3" width="2" height="18"/>
+                    <path d="M9 5h6M9 8h5M9 11h4"/>
+                    <circle cx="5" cy="23" r="2"/>
+                    <circle cx="15" cy="23" r="2"/>
+                    <rect x="13" y="16" width="8" height="5" rx="1"/>
+                </svg>
+                <span class="logo-text">フォークリフト学科試験対策</span>
+            </a>
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main" id="main">
+        <!-- Top Page -->
+        <section class="page active" id="page-top">
+            <div class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="hero-title-line">フォークリフト学科試験</span>
+                        <span class="hero-title-accent">対策問題集</span>
+                    </h1>
+                    <p class="hero-subtitle">全70問の問題で合格を目指そう！<br>科目別練習・模擬試験・一問一答の3つのモードで効率学習</p>
+                </div>
+            </div>
+
+            <!-- Mode Selection -->
+            <div class="mode-section">
+                <h2 class="section-title">学習モードを選択</h2>
+                <div class="mode-cards">
+                    <button class="mode-card" id="btn-subject" data-mode="subject">
+                        <div class="mode-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                <line x1="8" y1="7" x2="16" y2="7"/>
+                                <line x1="8" y1="11" x2="14" y2="11"/>
+                            </svg>
+                        </div>
+                        <h3 class="mode-card-title">科目別練習</h3>
+                        <p class="mode-card-desc">4科目から選んで集中学習</p>
+                    </button>
+
+                    <button class="mode-card" id="btn-mock" data-mode="mock">
+                        <div class="mode-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <h3 class="mode-card-title">模擬試験</h3>
+                        <p class="mode-card-desc">本番同様30問・30分タイマー</p>
+                    </button>
+
+                    <button class="mode-card" id="btn-quick" data-mode="quick">
+                        <div class="mode-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <h3 class="mode-card-title">一問一答</h3>
+                        <p class="mode-card-desc">ランダム出題でサクッと学習</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <h2 class="section-title">学習進捗</h2>
+                <div class="progress-grid" id="progress-grid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Exam Info -->
+            <div class="info-section">
+                <h2 class="section-title">試験概要</h2>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-card-label">出題形式</div>
+                        <div class="info-card-value">マークシート択一式</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-label">問題数</div>
+                        <div class="info-card-value">約30〜40問</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-label">試験時間</div>
+                        <div class="info-card-value">約30〜45分</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-label">合格基準</div>
+                        <div class="info-card-value">各科目40%以上<br>全体60%以上</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subject Selection Page -->
+        <section class="page" id="page-subject">
+            <div class="page-header">
+                <button class="back-btn" id="btn-back-subject">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    戻る
+                </button>
+                <h2 class="page-title">科目を選択</h2>
+            </div>
+            <div class="subject-cards" id="subject-cards">
+                <button class="subject-card" data-category="driving">
+                    <div class="subject-card-number">01</div>
+                    <h3 class="subject-card-title">走行装置の構造及び取扱い</h3>
+                    <p class="subject-card-desc">エンジン・動力伝達・ブレーキ・タイヤ・ハンドル操作</p>
+                    <div class="subject-card-count"><span id="count-driving">20</span>問</div>
+                </button>
+                <button class="subject-card" data-category="cargo">
+                    <div class="subject-card-number">02</div>
+                    <h3 class="subject-card-title">荷役装置の構造及び取扱い</h3>
+                    <p class="subject-card-desc">マスト・フォーク・油圧装置・アタッチメント・荷役操作</p>
+                    <div class="subject-card-count"><span id="count-cargo">20</span>問</div>
+                </button>
+                <button class="subject-card" data-category="mechanics">
+                    <div class="subject-card-number">03</div>
+                    <h3 class="subject-card-title">力学に関する知識</h3>
+                    <p class="subject-card-desc">重心・安定度・荷重・モーメント・安全荷重・転倒条件</p>
+                    <div class="subject-card-count"><span id="count-mechanics">15</span>問</div>
+                </button>
+                <button class="subject-card" data-category="laws">
+                    <div class="subject-card-number">04</div>
+                    <h3 class="subject-card-title">関係法令</h3>
+                    <p class="subject-card-desc">労働安全衛生法・安全衛生規則・点検義務・資格要件</p>
+                    <div class="subject-card-count"><span id="count-laws">15</span>問</div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Quiz Page (Subject & Quick) -->
+        <section class="page" id="page-quiz">
+            <div class="page-header">
+                <button class="back-btn" id="btn-back-quiz">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    戻る
+                </button>
+                <h2 class="page-title" id="quiz-title">科目名</h2>
+            </div>
+            <div class="quiz-status-bar">
+                <div class="quiz-progress">
+                    <span id="quiz-current">1</span> / <span id="quiz-total">20</span>
+                </div>
+                <div class="quiz-score">
+                    正解率: <span id="quiz-score">0</span>%
+                </div>
+            </div>
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+
+            <div class="quiz-card" id="quiz-card">
+                <div class="quiz-question-number" id="quiz-question-number">第1問</div>
+                <p class="quiz-question" id="quiz-question">問題文がここに表示されます</p>
+                <div class="quiz-choices" id="quiz-choices">
+                    <!-- Filled by JS -->
+                </div>
+                <div class="quiz-explanation hidden" id="quiz-explanation">
+                    <div class="quiz-result" id="quiz-result"></div>
+                    <p class="quiz-explanation-text" id="quiz-explanation-text"></p>
+                </div>
+                <div class="quiz-actions" id="quiz-actions">
+                    <button class="btn btn-secondary hidden" id="btn-prev-question">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                        前の問題
+                    </button>
+                    <button class="btn btn-primary hidden" id="btn-next-question">
+                        次の問題
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </button>
+                    <button class="btn btn-primary hidden" id="btn-finish-quiz">結果を見る</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Exam Page -->
+        <section class="page" id="page-mock">
+            <div class="page-header">
+                <button class="back-btn" id="btn-back-mock">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    中断
+                </button>
+                <h2 class="page-title">模擬試験</h2>
+                <div class="mock-timer" id="mock-timer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span id="mock-timer-text">30:00</span>
+                </div>
+            </div>
+            <div class="mock-navigation" id="mock-navigation">
+                <!-- Question number buttons filled by JS -->
+            </div>
+            <div class="mock-status">
+                回答済み: <span id="mock-answered">0</span> / <span id="mock-total">30</span>
+            </div>
+            <div class="quiz-card" id="mock-card">
+                <div class="quiz-question-number" id="mock-question-number">第1問</div>
+                <div class="mock-category-badge" id="mock-category-badge">科目名</div>
+                <p class="quiz-question" id="mock-question">問題文がここに表示されます</p>
+                <div class="quiz-choices" id="mock-choices">
+                    <!-- Filled by JS -->
+                </div>
+                <div class="quiz-actions">
+                    <button class="btn btn-secondary" id="btn-mock-prev">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                        前の問題
+                    </button>
+                    <button class="btn btn-primary" id="btn-mock-next">
+                        次の問題
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </button>
+                    <button class="btn btn-accent hidden" id="btn-mock-submit">採点する</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section class="page" id="page-results">
+            <div class="page-header">
+                <button class="back-btn" id="btn-back-results">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    トップに戻る
+                </button>
+                <h2 class="page-title">結果</h2>
+            </div>
+            <div class="results-container" id="results-container">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 フォークリフト学科試験対策問題集</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
